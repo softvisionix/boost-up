@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+/* App.css - Mobile optimizations */
+
+/* Prevent zoom on input focus for iOS */
+@media screen and (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Better touch feedback */
+@media (hover: none) and (pointer: coarse) {
+  button:active {
+    transform: scale(0.97);
+    transition: transform 0.05s;
+  }
+}
+
+/* Optimize for different screen sizes */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Fix for notch and dynamic island */
+@supports (padding: max(0px)) {
+  .sticky {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  footer {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Performance optimizations */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth hover transitions only on devices that support hover */
+@media (hover: hover) {
+  .hover\:scale-105:hover {
+    transform: scale(1.05);
+  }
+
+  .hover\:border-yellow-500\/30:hover {
+    border-color: rgba(234, 179, 8, 0.3);
+  }
+}
+
+/* Responsive font sizes using clamp */
+h1 {
+  font-size: clamp(1.75rem, 5vw, 3.75rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3.5vw, 1.875rem);
+}
+
+/* Loading optimization for background gradient */
+.bg-radial-gradient {
+  will-change: transform;
+}
+
+.slot-window {
+  height: 260px;
+  overflow: hidden;
+}
+
+.slot-track {
+  display: flex;
+  flex-direction: column;
+  animation: scrollUp 2s linear infinite;
+}
+
+/* each row */
+.slot-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+}
+
+/* item */
+.slot-item {
+  height: 80px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 193, 7, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #facc15;
+  border-radius: 12px;
+}
+
+/* 🔥 KEY FIX */
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
